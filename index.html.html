@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Taimor Osman — Digital Marketing & Web Development Expert</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+:root{
+  --white:#FFFFFF;
+  --paper:#F8F5EF;
+  --stone:#F0EBE0;
+  --ink:#17120D;
+  --ink2:#3D3228;
+  --muted:#8A7D6E;
+  --a:#C4601A;        /* warm orange-terracotta */
+  --a2:#E07A35;
+  --a-bg:#FEF3EA;
+  --b:#1A6B6B;        /* deep teal */
+  --b-bg:#E8F5F5;
+  --gold:#C4952A;
+  --gold-bg:#FBF5E3;
+  --border:#E4DDD0;
+  --shadow:rgba(23,18,13,.07);
+  --pf:'Plus Jakarta Sans',sans-serif;
+  --cf:'Cormorant Garamond',Georgia,serif;
+}
+
+body{font-family:var(--pf);background:var(--white);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;cursor:none}
+
+a{color:inherit;text-decoration:none}
+
+/* ── CURSOR ─────────────────────────────── */
+.cur{width:9px;height:9px;background:var(--a);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .3s,height .3s;mix-blend-mode:multiply}
+.cur-ring{width:38px;height:38px;border:1.5px solid var(--a);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .3s,height .3s,opacity .3s;opacity:.45}
+
+/* ── PROGRESS BAR ────────────────────────── */
+.pbar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--a),var(--gold),var(--b));z-index:1000;width:0;transition:width .1s}
+
+/* ── TOPBAR ──────────────────────────────── */
+.topbar{background:rgba(255,255,255,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:0 64px;display:flex;align-items:center;justify-content:space-between;height:62px;position:sticky;top:0;z-index:100;transition:box-shadow .3s}
+.topbar.scrolled{box-shadow:0 2px 24px var(--shadow)}
+.logo{font-family:var(--cf);font-size:22px;font-weight:700;color:var(--ink);letter-spacing:-.02em}
+.logo span{color:var(--a)}
+.nav{display:flex;gap:32px;list-style:none}
+.nav a{font-size:12.5px;font-weight:600;color:var(--muted);letter-spacing:.05em;text-transform:uppercase;transition:color .2s;position:relative}
+.nav a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--a);transition:width .3s}
+.nav a:hover{color:var(--a)}
+.nav a:hover::after{width:100%}
+
+/* ── HERO ────────────────────────────────── */
+.hero{padding:88px 64px 72px;display:grid;grid-template-columns:1fr 360px;gap:80px;align-items:center;border-bottom:1px solid var(--border);position:relative;overflow:hidden;background:var(--white)}
+
+/* animated bg circles */
+.hero::before,.hero::after{content:'';position:absolute;border-radius:50%;pointer-events:none}
+.hero::before{width:600px;height:600px;background:radial-gradient(circle,rgba(196,96,26,.06) 0%,transparent 70%);top:-200px;right:-100px;animation:blobA 12s ease-in-out infinite alternate}
+.hero::after{width:400px;height:400px;background:radial-gradient(circle,rgba(26,107,107,.05) 0%,transparent 70%);bottom:-100px;left:30%;animation:blobA 16s ease-in-out infinite alternate-reverse}
+@keyframes blobA{from{transform:translate(0,0) scale(1)}to{transform:translate(20px,15px) scale(1.08)}}
+
+.hero-eyebrow{font-size:11px;font-weight:700;color:var(--a);letter-spacing:.16em;text-transform:uppercase;margin-bottom:20px;display:flex;align-items:center;gap:12px;opacity:0;animation:fadeUp .6s .1s ease forwards}
+.hero-eyebrow::before{content:'';width:28px;height:2px;background:linear-gradient(90deg,var(--a),var(--gold))}
+
+.hero-name{font-family:var(--cf);font-size:clamp(52px,6vw,84px);font-weight:700;line-height:.95;letter-spacing:-.03em;color:var(--ink);margin-bottom:10px;opacity:0;animation:nameIn 1s .15s cubic-bezier(.16,1,.3,1) forwards}
+.hero-name em{font-style:italic;color:var(--a)}
+
+.name-bar{display:block;width:0;height:3px;background:linear-gradient(90deg,var(--a),var(--gold),transparent);margin:10px 0 20px;animation:barGrow 1.2s .8s ease forwards}
+@keyframes barGrow{to{width:100%}}
+
+.hero-title{font-size:15px;font-weight:400;color:var(--ink2);margin-bottom:12px;opacity:0;animation:fadeUp .6s .3s ease forwards}
+.hero-bio{font-size:14px;color:var(--muted);line-height:1.8;max-width:480px;margin-bottom:32px;opacity:0;animation:fadeUp .6s .4s ease forwards}
+
+.hero-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px;opacity:0;animation:fadeUp .6s .45s ease forwards}
+.chip{font-size:11px;font-weight:600;padding:5px 13px;border:1.5px solid var(--border);color:var(--ink2);letter-spacing:.03em;border-radius:100px;background:var(--paper);transition:all .25s}
+.chip:hover{border-color:var(--a);color:var(--a);background:var(--a-bg)}
+
+.hero-contacts{display:flex;flex-direction:column;gap:9px;opacity:0;animation:fadeUp .6s .5s ease forwards}
+.hcr{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:500;color:var(--ink2)}
+.hcr .ico{width:30px;height:30px;border-radius:8px;background:var(--a-bg);color:var(--a);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+
+/* stats grid */
+.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:14px;overflow:hidden;opacity:0;animation:fadeUp .7s .55s ease forwards;position:relative;z-index:1}
+.stat-box{background:var(--white);padding:24px 20px;transition:background .2s}
+.stat-box:hover{background:var(--paper)}
+.stat-num{font-family:var(--cf);font-size:40px;font-weight:700;color:var(--ink);line-height:1;margin-bottom:4px}
+.stat-num em{color:var(--a);font-style:normal}
+.stat-lbl{font-size:10.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;line-height:1.4}
+
+/* ── SECTION WRAPPER ─────────────────────── */
+.sec{padding:80px 64px;border-bottom:1px solid var(--border)}
+.sec.alt{background:var(--paper)}
+.sec.white{background:var(--white)}
+
+.sec-top{margin-bottom:52px}
+.sec-label{font-size:11px;font-weight:700;color:var(--a);letter-spacing:.16em;text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:14px}
+.sec-label::before{content:'';width:20px;height:2px;background:var(--a)}
+.sec-title{font-family:var(--cf);font-size:clamp(30px,4vw,48px);font-weight:700;line-height:1.1;letter-spacing:-.02em;color:var(--ink)}
+
+/* ── ABOUT ───────────────────────────────── */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.about-text{font-size:15px;color:var(--ink2);line-height:1.85}
+.about-text strong{color:var(--ink);font-weight:700}
+.about-cards{display:flex;flex-direction:column;gap:14px}
+.about-card{padding:18px 20px;border:1.5px solid var(--border);border-radius:10px;background:var(--white);display:flex;gap:14px;align-items:flex-start;transition:border-color .25s,box-shadow .25s,transform .25s}
+.about-card:hover{border-color:var(--a);box-shadow:0 6px 24px rgba(196,96,26,.08);transform:translateX(4px)}
+.ac-icon{font-size:22px;flex-shrink:0;margin-top:2px}
+.ac-title{font-size:13.5px;font-weight:700;color:var(--ink);margin-bottom:4px}
+.ac-desc{font-size:12.5px;color:var(--muted);line-height:1.6}
+
+/* ── SKILLS ──────────────────────────────── */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.skill-card{background:var(--white);border:1.5px solid var(--border);border-radius:12px;padding:26px 22px;transition:box-shadow .25s,border-color .25s,transform .25s;position:relative;overflow:hidden}
+.skill-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--a),var(--gold));transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.skill-card:hover{box-shadow:0 8px 32px rgba(196,96,26,.1);border-color:rgba(196,96,26,.3);transform:translateY(-3px)}
+.skill-card:hover::before{transform:scaleX(1)}
+.sk-head{font-family:var(--cf);font-size:20px;font-weight:700;color:var(--ink);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.sk-dot{width:8px;height:8px;border-radius:50%;background:var(--a);flex-shrink:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:11px;font-weight:500;padding:4px 10px;border-radius:5px;background:var(--paper);color:var(--ink2);border:1px solid var(--border);transition:all .2s}
+.tag:hover{background:var(--a-bg);color:var(--a);border-color:rgba(196,96,26,.3)}
+
+/* ── PAID MEDIA (special) ────────────────── */
+.paid-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-bottom:32px}
+.paid-card{background:var(--white);border:1.5px solid var(--border);border-radius:12px;padding:22px 20px;transition:all .3s;position:relative;overflow:hidden;cursor:default}
+.paid-card::after{content:'';position:absolute;inset:0;border-radius:12px;background:linear-gradient(135deg,rgba(196,96,26,.04),transparent);opacity:0;transition:opacity .3s}
+.paid-card:hover{border-color:var(--a);box-shadow:0 8px 28px rgba(196,96,26,.12);transform:translateY(-4px)}
+.paid-card:hover::after{opacity:1}
+.paid-icon{font-size:28px;margin-bottom:10px}
+.paid-name{font-size:13.5px;font-weight:700;color:var(--ink);margin-bottom:6px}
+.paid-desc{font-size:11.5px;color:var(--muted);line-height:1.55}
+.paid-badge{display:inline-flex;align-items:center;gap:4px;font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:4px;background:var(--a-bg);color:var(--a);margin-top:8px;border:1px solid rgba(196,96,26,.2)}
+
+/* ── EXPERIENCE ──────────────────────────── */
+.exp-wrap{position:relative;max-width:820px}
+.exp-wrap::before{content:'';position:absolute;left:168px;top:8px;bottom:0;width:1px;background:linear-gradient(to bottom,var(--a),rgba(196,96,26,.08))}
+.exp-item{display:grid;grid-template-columns:168px 1fr;gap:0 40px;padding:0 0 48px;opacity:0;transform:translateY(16px);transition:opacity .55s,transform .55s}
+.exp-item.vis{opacity:1;transform:translateY(0)}
+.exp-meta{text-align:right;padding-right:22px;padding-top:4px}
+.exp-period{font-size:11.5px;font-weight:700;color:var(--a);line-height:1.5;margin-bottom:6px;letter-spacing:.02em}
+.exp-loc{font-size:10.5px;color:var(--muted);line-height:1.5}
+.exp-body{background:var(--white);border:1.5px solid var(--border);border-radius:12px;padding:26px 28px;position:relative;box-shadow:0 2px 12px var(--shadow);transition:box-shadow .3s,transform .3s}
+.exp-body:hover{box-shadow:0 8px 32px rgba(196,96,26,.1);transform:translateY(-2px)}
+.exp-body::before{content:'';position:absolute;left:-9px;top:18px;width:0;height:0;border-top:8px solid transparent;border-bottom:8px solid transparent;border-right:9px solid var(--white)}
+.exp-body::after{content:'';position:absolute;left:-11px;top:17px;width:0;height:0;border-top:9px solid transparent;border-bottom:9px solid transparent;border-right:9px solid var(--border);z-index:-1}
+.exp-dot{position:absolute;left:-48px;top:20px;width:13px;height:13px;background:var(--a);border-radius:50%;border:3px solid var(--paper);box-shadow:0 0 0 2px var(--a)}
+.exp-role{font-family:var(--cf);font-size:22px;font-weight:700;color:var(--ink);margin-bottom:4px}
+.exp-company{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--b);margin-bottom:16px;padding-bottom:14px;border-bottom:1px dashed var(--border)}
+.exp-ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+.exp-ul li{font-size:13px;color:var(--ink2);line-height:1.7;display:flex;gap:10px;font-weight:300}
+.exp-ul li::before{content:'→';color:var(--a);flex-shrink:0;font-weight:700;font-size:11px;margin-top:2px}
+
+/* ── PORTFOLIO ───────────────────────────── */
+.filter-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:40px}
+.f-btn{font-family:var(--pf);font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:8px 18px;border-radius:100px;border:2px solid var(--border);background:var(--white);color:var(--muted);cursor:pointer;transition:all .2s}
+.f-btn:hover,.f-btn.on{background:var(--a);color:#fff;border-color:var(--a);box-shadow:0 4px 14px rgba(196,96,26,.25)}
+
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.proj-card{background:var(--white);border:1.5px solid var(--border);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .3s,transform .3s;opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s,box-shadow .3s}
+.proj-card.vis{opacity:1;transform:translateY(0)}
+.proj-card:hover{box-shadow:0 12px 40px rgba(23,18,13,.1);transform:translateY(-5px) !important}
+.proj-card.gone{display:none}
+
+.proj-thumb{height:130px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.t-wp {background:linear-gradient(135deg,#DBEAFE,#EFF6FF)}
+.t-sh {background:linear-gradient(135deg,#D1FAE5,#ECFDF5)}
+.t-ghl{background:linear-gradient(135deg,#E0E7FF,#EEF2FF)}
+.t-sq {background:linear-gradient(135deg,#FEF3C7,#FFFBEB)}
+.t-wix{background:linear-gradient(135deg,#FCE7F3,#FDF4FF)}
+.t-mkt{background:linear-gradient(135deg,#FEE2E2,#FFF1F1)}
+
+.pt-inner{text-align:center}
+.pt-domain{font-family:var(--pf);font-size:13px;font-weight:700;color:var(--ink);letter-spacing:.01em}
+.pt-sub{font-size:10px;color:var(--muted);margin-top:3px}
+.pt-badge{position:absolute;top:10px;right:10px;font-size:9.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:5px;background:rgba(255,255,255,.85);border:1px solid var(--border);color:var(--a);backdrop-filter:blur(4px)}
+
+.proj-body{padding:18px 20px;flex:1;display:flex;flex-direction:column}
+.proj-name{font-size:14.5px;font-weight:700;color:var(--ink);margin-bottom:5px}
+.proj-desc{font-size:12.5px;color:var(--muted);line-height:1.6;flex:1;margin-bottom:14px}
+.proj-link{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--a);transition:gap .2s}
+.proj-link:hover{gap:9px}
+.proj-link svg{width:11px;height:11px}
+
+/* ── CONTACT ─────────────────────────────── */
+.contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.contact-heading{font-family:var(--cf);font-size:clamp(32px,4vw,52px);font-weight:700;line-height:1.1;letter-spacing:-.02em;color:var(--ink);margin-bottom:16px}
+.contact-sub{font-size:14px;color:var(--muted);line-height:1.75;margin-bottom:32px}
+.contact-items{display:flex;flex-direction:column;gap:12px}
+.ci{display:flex;align-items:center;gap:14px;padding:15px 20px;border:1.5px solid var(--border);border-radius:12px;background:var(--white);transition:border-color .25s,box-shadow .25s;text-decoration:none;color:inherit}
+.ci:hover{border-color:var(--a);box-shadow:0 4px 18px rgba(196,96,26,.1)}
+.ci-icon{width:38px;height:38px;border-radius:10px;background:var(--a-bg);color:var(--a);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.ci-lbl{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px}
+.ci-val{font-size:13.5px;font-weight:600;color:var(--ink)}
+
+.avail{margin-top:24px;padding:18px 22px;border-radius:12px;background:linear-gradient(135deg,var(--b-bg),#f0fafa);border:1.5px solid rgba(26,107,107,.2)}
+.avail-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#16A34A;margin-right:8px;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.5)}}
+.avail-text{font-size:13.5px;font-weight:700;color:var(--ink)}
+.avail-sub{font-size:12px;color:var(--muted);margin-top:3px}
+
+.deliver-list{display:flex;flex-direction:column;gap:11px}
+.di{display:flex;align-items:flex-start;gap:12px;padding:13px 16px;border:1.5px solid var(--border);border-radius:10px;background:var(--white);font-size:13.5px;color:var(--ink2);line-height:1.55;transition:border-color .25s,transform .25s}
+.di:hover{border-color:var(--a);transform:translateX(4px)}
+.di-ico{font-size:18px;flex-shrink:0;margin-top:1px}
+
+/* ── FOOTER ──────────────────────────────── */
+footer{background:var(--paper);border-top:1px solid var(--border);padding:28px 64px;display:flex;justify-content:space-between;align-items:center}
+.footer-logo{font-family:var(--cf);font-size:18px;font-weight:700;color:var(--ink)}
+.footer-logo span{color:var(--a)}
+.footer-copy{font-size:12px;color:var(--muted)}
+
+/* ── SCROLL NAV DOTS ─────────────────────── */
+.snav{position:fixed;right:24px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:200}
+.snd{width:8px;height:8px;border-radius:50%;background:var(--border);border:1.5px solid var(--muted);cursor:pointer;transition:all .3s}
+.snd.on,.snd:hover{background:var(--a);border-color:var(--a);transform:scale(1.5)}
+
+/* ── ANIMATIONS ──────────────────────────── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes nameIn{from{opacity:0;transform:translateY(30px) skewY(2deg)}to{opacity:1;transform:translateY(0) skewY(0)}}
+
+[data-r]{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+[data-r].vis{opacity:1;transform:none}
+
+/* ── PRINT ───────────────────────────────── */
+@media print{
+  .cur,.cur-ring,.pbar,.snav,.topbar,.filter-bar{display:none!important}
+  .hero{padding:40px;grid-template-columns:1fr 300px;gap:40px}
+  .sec{padding:48px 40px}
+  body{cursor:auto}
+  [data-r],[class*="exp-item"],[class*="proj-card"],[class*="skill-card"],[class*="paid-card"]{opacity:1!important;transform:none!important}
+}
+
+/* ── RESPONSIVE ──────────────────────────── */
+@media(max-width:860px){
+  .topbar{padding:0 20px}.nav{display:none}
+  .hero{padding:52px 20px;grid-template-columns:1fr;gap:44px}
+  .sec{padding:60px 20px}
+  .about-grid,.contact-wrap{grid-template-columns:1fr;gap:36px}
+  .exp-wrap::before{left:0}
+  .exp-item{grid-template-columns:1fr;gap:10px}
+  .exp-meta{text-align:left;padding-right:0}
+  .exp-dot{display:none}
+  .snav{display:none}
+  body{cursor:auto}
+  .cur,.cur-ring{display:none}
+  footer{padding:24px;flex-direction:column;gap:8px;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<div class="cur" id="cur"></div>
+<div class="cur-ring" id="curR"></div>
+<div class="pbar" id="pbar"></div>
+
+<!-- SIDE NAV -->
+<nav class="snav" id="snav">
+  <div class="snd on" data-s="hero"    title="Home"></div>
+  <div class="snd"    data-s="about"   title="About"></div>
+  <div class="snd"    data-s="skills"  title="Skills"></div>
+  <div class="snd"    data-s="paid"    title="Paid Media"></div>
+  <div class="snd"    data-s="exp"     title="Experience"></div>
+  <div class="snd"    data-s="port"    title="Portfolio"></div>
+  <div class="snd"    data-s="contact" title="Contact"></div>
+</nav>
+
+<!-- TOPBAR -->
+<header class="topbar" id="topbar">
+  <div class="logo">T<span>.</span>Osman</div>
+  <ul class="nav">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#paid">Paid Media</a></li>
+    <li><a href="#exp">Experience</a></li>
+    <li><a href="#port">Portfolio</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</header>
+
+<!-- ════════════════ HERO ════════════════ -->
+<section class="hero" id="hero">
+  <div>
+    <div class="hero-eyebrow">Digital Marketing &amp; Web Development Expert</div>
+    <h1 class="hero-name">Taimor<br><em>Osman</em></h1>
+    <span class="name-bar"></span>
+    <p class="hero-title">Performance Marketing · Paid Media · WordPress · Shopify · GoHighLevel</p>
+    <p class="hero-bio">5+ years driving measurable growth for clients across KSA, UAE, UK, USA, Australia & Pakistan — combining performance marketing, paid media strategy, and high-converting web development.</p>
+    <div class="hero-chips">
+      <span class="chip">Google Ads</span>
+      <span class="chip">Meta Ads</span>
+      <span class="chip">LinkedIn Ads</span>
+      <span class="chip">TikTok Ads</span>
+      <span class="chip">YouTube Ads</span>
+      <span class="chip">WordPress</span>
+      <span class="chip">Shopify</span>
+      <span class="chip">GoHighLevel</span>
+    </div>
+    <div class="hero-contacts">
+      <div class="hcr"><div class="ico">📍</div>Riyadh, Saudi Arabia</div>
+      <div class="hcr"><div class="ico">📞</div>+966 579 048 408</div>
+      <div class="hcr"><div class="ico">✉</div>taimorosman.webup@gmail.com</div>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-box"><div class="stat-num" data-count="50" data-suf="+">50+</div><div class="stat-lbl">Projects<br>Completed</div></div>
+    <div class="stat-box"><div class="stat-num" data-count="5" data-suf="+">5+</div><div class="stat-lbl">Years<br>Experience</div></div>
+    <div class="stat-box"><div class="stat-num" data-count="150" data-suf="%">150%</div><div class="stat-lbl">Avg Traffic<br>Growth</div></div>
+    <div class="stat-box"><div class="stat-num" data-count="5" data-suf="+">5+</div><div class="stat-lbl">Countries<br>Served</div></div>
+    <div class="stat-box"><div class="stat-num" data-count="75" data-suf="%">75%</div><div class="stat-lbl">Avg Speed<br>Improvement</div></div>
+    <div class="stat-box"><div class="stat-num" data-count="90" data-suf="+">90+</div><div class="stat-lbl">PageSpeed<br>Score</div></div>
+  </div>
+</section>
+
+<!-- ════════════════ ABOUT ════════════════ -->
+<section class="sec white" id="about">
+  <div class="sec-top">
+    <div class="sec-label">About Me</div>
+    <div class="sec-title">Two Disciplines, One Expert</div>
+  </div>
+  <div class="about-grid" data-r>
+    <div class="about-text">
+      Results-driven <strong>Digital Marketing Professional & Web Developer</strong> with 5+ years of experience delivering measurable growth for global clients.<br><br>
+      I specialize in <strong>performance marketing</strong> — managing high-ROI Google Ads, Meta Ads, LinkedIn, TikTok and YouTube campaigns — and building <strong>high-converting websites</strong> across WordPress, Shopify, GoHighLevel, Squarespace and Wix.<br><br>
+      My approach is fully data-driven: every campaign, funnel, and landing page is optimized for CPL, CPA, ROAS, and conversion rates using <strong>GA4, GTM, Meta Pixel</strong>, and CRM analytics.<br><br>
+      From initial media buying strategy to WordPress custom code, A/B testing to zero-downtime migrations — I manage the full digital growth stack.
+    </div>
+    <div class="about-cards">
+      <div class="about-card"><div class="ac-icon">🎯</div><div><div class="ac-title">Performance Marketing</div><div class="ac-desc">Multi-channel paid media with advanced bid strategies, audience segmentation & full-funnel optimization for maximum ROI.</div></div></div>
+      <div class="about-card"><div class="ac-icon">⚡</div><div><div class="ac-title">Web Performance</div><div class="ac-desc">75% average speed improvement. 90+ PageSpeed scores through advanced caching, CDN & code optimization.</div></div></div>
+      <div class="about-card"><div class="ac-icon">📈</div><div><div class="ac-title">SEO & Growth</div><div class="ac-desc">150% average organic traffic growth through technical SEO, Core Web Vitals & data-backed on-page strategies.</div></div></div>
+      <div class="about-card"><div class="ac-icon">🌍</div><div><div class="ac-title">Global Client Base</div><div class="ac-desc">Clients across KSA, UAE, UK, USA, Australia, Singapore & Pakistan — 12–24h response, full ongoing support.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ SKILLS ════════════════ -->
+<section class="sec alt" id="skills">
+  <div class="sec-top">
+    <div class="sec-label">Expertise</div>
+    <div class="sec-title">Full Digital Stack</div>
+  </div>
+  <div class="skills-grid" data-r>
+
+    <div class="skill-card">
+      <div class="sk-head"><span class="sk-dot"></span>WordPress</div>
+      <div class="tags">
+        <span class="tag">Custom Theme Dev</span><span class="tag">PHP / HTML / CSS</span>
+        <span class="tag">Elementor Pro</span><span class="tag">WPBakery</span><span class="tag">Divi</span>
+        <span class="tag">WooCommerce</span><span class="tag">ACF / Meta Fields</span>
+        <span class="tag">Custom Queries</span><span class="tag">REST API</span>
+        <span class="tag">Security Hardening</span><span class="tag">Multisite</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="sk-head"><span class="sk-dot"></span>Shopify</div>
+      <div class="tags">
+        <span class="tag">Liquid / JS / CSS</span><span class="tag">Shopify Plus</span>
+        <span class="tag">Checkout Customization</span><span class="tag">App Integration</span>
+        <span class="tag">Platform Migrations</span><span class="tag">Subscriptions</span>
+        <span class="tag">POS Setup</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="sk-head"><span class="sk-dot"></span>GoHighLevel &amp; Funnels</div>
+      <div class="tags">
+        <span class="tag">Landing Page Design</span><span class="tag">Full Website Build</span>
+        <span class="tag">Funnel Setup</span><span class="tag">CRM Integration</span>
+        <span class="tag">Lead Generation</span><span class="tag">Automation Workflows</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="sk-head"><span class="sk-dot"></span>Squarespace &amp; Wix</div>
+      <div class="tags">
+        <span class="tag">Website Design</span><span class="tag">Custom CSS</span>
+        <span class="tag">eCommerce</span><span class="tag">App Integration</span>
+        <span class="tag">Elegant Builds</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="sk-head"><span class="sk-dot"></span>Analytics &amp; Tracking</div>
+      <div class="tags">
+        <span class="tag">Google Analytics 4</span><span class="tag">Google Tag Manager</span>
+        <span class="tag">Meta Pixel</span><span class="tag">Looker Studio</span>
+        <span class="tag">UTM Tracking</span><span class="tag">Conversion Tracking</span>
+        <span class="tag">Search Console</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="sk-head"><span class="sk-dot"></span>SEO &amp; Keyword Research</div>
+      <div class="tags">
+        <span class="tag">Technical SEO</span><span class="tag">On-Page SEO</span>
+        <span class="tag">Core Web Vitals</span><span class="tag">SEO Audits</span>
+        <span class="tag">SEMrush</span><span class="tag">Ahrefs</span>
+        <span class="tag">Ubersuggest</span><span class="tag">Link Building</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="sk-head"><span class="sk-dot"></span>Email &amp; CRM</div>
+      <div class="tags">
+        <span class="tag">Mailchimp</span><span class="tag">HubSpot</span>
+        <span class="tag">ActiveCampaign</span><span class="tag">Klaviyo</span>
+        <span class="tag">Automation Workflows</span><span class="tag">CRM Pipelines</span>
+        <span class="tag">Zoho</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="sk-head"><span class="sk-dot"></span>Dev &amp; Cloud</div>
+      <div class="tags">
+        <span class="tag">JavaScript ES6+</span><span class="tag">React.js</span>
+        <span class="tag">Bootstrap</span><span class="tag">RESTful APIs</span>
+        <span class="tag">Git / GitHub</span><span class="tag">Vercel</span>
+        <span class="tag">Cloudflare</span><span class="tag">AWS</span><span class="tag">Hostinger</span>
+        <span class="tag">Stripe / PayPal</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="sk-head"><span class="sk-dot"></span>Social Media &amp; CRO</div>
+      <div class="tags">
+        <span class="tag">Meta Business Suite</span><span class="tag">Hootsuite</span>
+        <span class="tag">Buffer</span><span class="tag">Sprout Social</span>
+        <span class="tag">A/B Testing</span><span class="tag">Hotjar Heatmaps</span>
+        <span class="tag">Landing Page Optimization</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="sk-head"><span class="sk-dot"></span>Design &amp; Tools</div>
+      <div class="tags">
+        <span class="tag">Canva</span><span class="tag">Figma</span>
+        <span class="tag">Adobe Photoshop</span><span class="tag">Illustrator</span>
+        <span class="tag">Jira</span><span class="tag">ClickUp</span><span class="tag">Asana</span>
+        <span class="tag">Microsoft 365</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════ PAID MEDIA ════════════════ -->
+<section class="sec white" id="paid">
+  <div class="sec-top">
+    <div class="sec-label">Paid Advertising</div>
+    <div class="sec-title">Every Major Ad Platform</div>
+  </div>
+  <div class="paid-grid" data-r>
+
+    <div class="paid-card">
+      <div class="paid-icon">🔍</div>
+      <div class="paid-name">Google Search Ads</div>
+      <div class="paid-desc">Keyword targeting, responsive ads, smart bidding, Quality Score optimization & call extensions</div>
+      <span class="paid-badge">⭐ Core Platform</span>
+    </div>
+
+    <div class="paid-card">
+      <div class="paid-icon">🛍️</div>
+      <div class="paid-name">Google Shopping & PMax</div>
+      <div class="paid-desc">Product feed optimization, Performance Max campaigns, ROAS-focused smart bidding</div>
+      <span class="paid-badge">⭐ Core Platform</span>
+    </div>
+
+    <div class="paid-card">
+      <div class="paid-icon">📺</div>
+      <div class="paid-name">YouTube Ads</div>
+      <div class="paid-desc">In-stream, bumper, discovery ads — video funnel strategy, audience targeting & brand reach</div>
+      <span class="paid-badge">Video Marketing</span>
+    </div>
+
+    <div class="paid-card">
+      <div class="paid-icon">🌐</div>
+      <div class="paid-name">Google Display (GDN)</div>
+      <div class="paid-desc">Banner ads, responsive display, remarketing lists & contextual targeting across millions of sites</div>
+      <span class="paid-badge">Awareness</span>
+    </div>
+
+    <div class="paid-card">
+      <div class="paid-icon">📘</div>
+      <div class="paid-name">Meta Ads (FB &amp; IG)</div>
+      <div class="paid-desc">Campaign structure, lookalike audiences, retargeting, creative testing & Advantage+ campaigns</div>
+      <span class="paid-badge">⭐ Core Platform</span>
+    </div>
+
+    <div class="paid-card">
+      <div class="paid-icon">🎵</div>
+      <div class="paid-name">TikTok Ads</div>
+      <div class="paid-desc">In-feed video, TopView, Spark Ads, creator content amplification & young audience targeting</div>
+      <span class="paid-badge">Trending</span>
+    </div>
+
+    <div class="paid-card">
+      <div class="paid-icon">💼</div>
+      <div class="paid-name">LinkedIn Ads</div>
+      <div class="paid-desc">Sponsored content, Message Ads, Lead Gen Forms, B2B targeting by job title, company & industry</div>
+      <span class="paid-badge">B2B</span>
+    </div>
+
+    <div class="paid-card">
+      <div class="paid-icon">📌</div>
+      <div class="paid-name">Pinterest Ads</div>
+      <div class="paid-desc">Shopping pins, promoted pins, visual discovery campaigns for lifestyle & e-commerce brands</div>
+      <span class="paid-badge">eCommerce</span>
+    </div>
+
+    <div class="paid-card">
+      <div class="paid-icon">🐦</div>
+      <div class="paid-name">X (Twitter) Ads</div>
+      <div class="paid-desc">Promoted tweets, trend takeovers, follower growth campaigns & real-time event targeting</div>
+      <span class="paid-badge">Brand Reach</span>
+    </div>
+
+    <div class="paid-card">
+      <div class="paid-icon">📸</div>
+      <div class="paid-name">Snapchat Ads</div>
+      <div class="paid-desc">Story ads, collection ads, AR lens campaigns targeting younger demographics</div>
+      <span class="paid-badge">Gen Z</span>
+    </div>
+
+    <div class="paid-card">
+      <div class="paid-icon">🔄</div>
+      <div class="paid-name">Retargeting &amp; Remarketing</div>
+      <div class="paid-desc">Cross-platform retargeting, custom audiences, sequential messaging & full-funnel re-engagement</div>
+      <span class="paid-badge">⭐ Core Strategy</span>
+    </div>
+
+    <div class="paid-card">
+      <div class="paid-icon">📊</div>
+      <div class="paid-name">Programmatic &amp; DSP</div>
+      <div class="paid-desc">DV360, The Trade Desk — automated real-time bidding, data-driven targeting & cross-channel attribution</div>
+      <span class="paid-badge">Advanced</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════ EXPERIENCE ════════════════ -->
+<section class="sec alt" id="exp">
+  <div class="sec-top">
+    <div class="sec-label">Work Experience</div>
+    <div class="sec-title">Professional History</div>
+  </div>
+  <div class="exp-wrap">
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-period">Feb 2025 – Mar 2026</div>
+        <div class="exp-loc">Riyadh, KSA / UAE</div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-dot"></div>
+        <div class="exp-role">Digital Marketing Manager</div>
+        <div class="exp-company">Trenity Consultants</div>
+        <ul class="exp-ul">
+          <li>Led end-to-end digital marketing across Google Ads, Meta, LinkedIn, TikTok & YouTube — driving lead generation and revenue growth</li>
+          <li>Performed advanced media buying: budget allocation, bid strategy optimization & audience segmentation</li>
+          <li>Built high-converting marketing funnels for lead nurturing and customer acquisition</li>
+          <li>Implemented A/B testing for ad creatives, landing pages and campaign structures</li>
+          <li>Monitored KPIs (CPL, CPA, ROAS, CVR) via GA4, CRM systems & Looker Studio</li>
+          <li>Managed CRM pipelines for lead tracking, nurturing and high-value deal closure</li>
+          <li>Oversaw WordPress development, landing pages & UX optimization for conversion</li>
+          <li>Handled client consultations, needs assessment & tailored marketing presentations</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-period">Jun 2023 – Nov 2024</div>
+        <div class="exp-loc">Islamabad, Pakistan</div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-dot"></div>
+        <div class="exp-role">Web & Digital Media Manager</div>
+        <div class="exp-company">Bravelinks Systems LLC</div>
+        <ul class="exp-ul">
+          <li>Managed paid & organic marketing strategies for lead generation and brand visibility</li>
+          <li>Optimized Google Ads & Meta Ads campaigns focusing on ROI, CPL and conversion performance</li>
+          <li>Designed WordPress landing pages and website content for improved conversion rates</li>
+          <li>Implemented retargeting & remarketing strategies to re-engage potential customers</li>
+          <li>Monitored analytics and collaborated with sales teams to align campaigns with business goals</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-period">Sep 2022 – Jul 2023</div>
+        <div class="exp-loc">UAE Remote</div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-dot"></div>
+        <div class="exp-role">WordPress Website Developer</div>
+        <div class="exp-company">DigitalDive</div>
+        <ul class="exp-ul">
+          <li>Delivered 50+ websites across WordPress, Shopify, GoHighLevel & Squarespace for global clients</li>
+          <li>Built custom themes, meta fields & advanced queries for dynamic product pages with unique functionality</li>
+          <li>Improved average client website speed by 75% through advanced caching, CDN & optimization</li>
+          <li>Increased organic traffic by 150% on average through technical & on-page SEO</li>
+          <li>Achieved 30–50% conversion rate improvements through strategic UX/UI enhancements</li>
+          <li>Migrated 20+ websites between hosting providers with zero downtime</li>
+          <li>Deployed & managed hosting on Hostinger, Cloudflare, AWS & cPanel</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-period">2019 – 2022</div>
+        <div class="exp-loc">Remote / Global</div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-dot"></div>
+        <div class="exp-role">Senior Web Developer & Digital Specialist</div>
+        <div class="exp-company">Freelance & Agencies</div>
+        <ul class="exp-ul">
+          <li>Delivered custom websites for clients in Australia, UK, USA, Singapore, Dubai & Pakistan</li>
+          <li>Recovered hacked websites and implemented robust security hardening measures</li>
+          <li>Diagnosed & resolved critical issues — white screens, plugin conflicts, security breaches</li>
+          <li>Provided emergency support for critical eCommerce issues during high-traffic periods</li>
+          <li>Deployed full GoHighLevel funnels, landing pages & CRM automation for lead gen clients</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════ PORTFOLIO ════════════════ -->
+<section class="sec white" id="port">
+  <div class="sec-top">
+    <div class="sec-label">Portfolio</div>
+    <div class="sec-title">Selected Work</div>
+  </div>
+
+  <div class="filter-bar">
+    <button class="f-btn on" data-f="all">All</button>
+    <button class="f-btn" data-f="mkt">Marketing</button>
+    <button class="f-btn" data-f="wp">WordPress</button>
+    <button class="f-btn" data-f="sh">Shopify</button>
+    <button class="f-btn" data-f="ghl">GoHighLevel</button>
+    <button class="f-btn" data-f="sq">Squarespace</button>
+    <button class="f-btn" data-f="wix">Wix</button>
+  </div>
+
+  <div class="proj-grid" id="pg">
+    <!-- MARKETING PROJECTS -->
+    <div class="proj-card" data-c="mkt"><div class="proj-thumb t-mkt"><div class="pt-inner"><div class="pt-domain">trinityconsultants.com</div><div class="pt-sub">KSA Consultancy</div></div><span class="pt-badge">Marketing</span></div><div class="proj-body"><div class="proj-name">Trenity Consultants</div><div class="proj-desc">Full digital marketing — Google Ads, Meta, LinkedIn campaigns + WordPress site management. Lead gen funnel & CRM integration.</div><a href="http://trinityconsultants.com" target="_blank" class="proj-link">Visit Site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div></div>
+
+    <div class="proj-card" data-c="mkt"><div class="proj-thumb t-mkt"><div class="pt-inner"><div class="pt-domain">j7group.co</div><div class="pt-sub">Corporate Group</div></div><span class="pt-badge">Marketing</span></div><div class="proj-body"><div class="proj-name">J7 Group</div><div class="proj-desc">Performance marketing, paid media strategy & web presence management for multi-brand corporate group.</div><a href="http://www.j7group.co" target="_blank" class="proj-link">Visit Site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div></div>
+
+    <div class="proj-card" data-c="mkt"><div class="proj-thumb t-mkt"><div class="pt-inner"><div class="pt-domain">j7emporium.com</div><div class="pt-sub">eCommerce</div></div><span class="pt-badge">Marketing</span></div><div class="proj-body"><div class="proj-name">J7 Emporium</div><div class="proj-desc">eCommerce paid ads, product campaign management, Meta & Google shopping optimization.</div><a href="http://j7emporium.com" target="_blank" class="proj-link">Visit Site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div></div>
+
+    <div class="proj-card" data-c="mkt"><div class="proj-thumb t-mkt"><div class="pt-inner"><div class="pt-domain">ostamarketing.com</div><div class="pt-sub">Digital Agency</div></div><span class="pt-badge">Marketing</span></div><div class="proj-body"><div class="proj-name">Osta Marketing</div><div class="proj-desc">Digital marketing agency — service pages, case studies, team profiles & lead generation funnels.</div><a href="https://ostamarketing.com" target="_blank" class="proj-link">Visit Site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div></div>
+
+    <!-- WP -->
+    <div class="proj-card" data-c="wp"><div class="proj-thumb t-wp"><div class="pt-inner"><div class="pt-domain">bestsocialpanel.com</div><div class="pt-sub">SMM Panel</div></div><span class="pt-badge">WP Custom</span></div><div class="proj-body"><div class="proj-name">Best Social Panel</div><div class="proj-desc">Login-based SMM panel with user accounts, order management & API integrations built on custom WP.</div><a href="https://bestsocialpanel.com" target="_blank" class="proj-link">Visit Site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div></div>
+
+    <div class="proj-card" data-c="wp"><div class="proj-thumb t-wp"><div class="pt-inner"><div class="pt-domain">wslandscape.com</div><div class="pt-sub">Dubai Business</div></div><span class="pt-badge">WP</span></div><div class="proj-body"><div class="proj-name">WS Landscape</div><div class="proj-desc">Landscaping & pool renovation company in Dubai. Portfolio gallery & lead capture system.</div><a href="https://wslandscape.com" target="_blank" class="proj-link">Visit Site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div></div>
+
+    <div class="proj-card" data-c="wp"><div class="proj-thumb t-wp"><div class="pt-inner"><div class="pt-domain">forcewindows.com</div><div class="pt-sub">Florida & Caribbean</div></div><span class="pt-badge">WP Custom</span></div><div class="proj-body"><div class="proj-name">Force Windows</div><div class="proj-desc">Impact windows & doors for Florida & Caribbean. Custom product catalog, gallery & quote system.</div><a href="https://forcewindows.com" target="_blank" class="proj-link">Visit Site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div></div>
+
+    <div class="proj-card" data-c="wp"><div class="proj-thumb t-wp"><div class="pt-inner"><div class="pt-domain">civiclaw.com.au</div><div class="pt-sub">Australian Law Firm</div></div><span class="pt-badge">WP</span></div><div class="proj-body"><div class="proj-name">Civic Law</div><div class="proj-desc">Australian law firm — practice areas, attorney profiles & legal consultation booking system.</div><a href="https://civiclaw.com.au" target="_blank" class="proj-link">Visit Site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div></div>
+
+    <div class="proj-card" data-c="wp"><div class="proj-thumb t-wp"><div class="pt-inner"><div class="pt-domain">carensureauto.com</div><div class="pt-sub">Singapore Marketplace</div></div><span class="pt-badge">WP</span></div><div class="proj-body"><div class="proj-name">CarEnsure Auto</div><div class="proj-desc">Singapore car marketplace — advanced search, filters & dealer contact for new & used vehicles.</div><a href="https://carensureauto.com" target="_blank" class="proj-link">Visit Site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div></div>
+
+    <div class="proj-card" data-c="wp"><div class="proj-thumb t-wp"><div class="pt-inner"><div class="pt-domain">drshahrzadjalali.com</div><div class="pt-sub">Health & Coaching</div></div><span class="pt-badge">WP</span></div><div class="proj-body"><div class="proj-name">Dr. Shahrzad Jalali</div><div class="proj-desc">Trauma healing specialist. Courses, podcast, speaking, self-assessment quiz & coaching.</div><a href="https://drshahrzadjalali.com" target="_blank" class="proj-link">Visit Site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div></div>
+
+    <div class="proj-card" data-c="wp"><div class="proj-thumb t-wp"><div class="pt-inner"><div class="pt-domain">ropasports.com</div><div class="pt-sub">Sports eCommerce</div></div><span class="pt-badge">WooCommerce</span></div><div class="proj-body"><div class="proj-name">Ropa Sports</div><div class="proj-desc">Sports brand with WooCommerce store, product catalog & performance-optimized shopping experience.</div><a href="https://ropasports.com" target="_blank" class="proj-link">Visit Site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div></div>
+
+    <div class="proj-card" data-c="wp"><div class="proj-thumb t-wp"><div class="pt-inner"><div class="pt-domain">mmafitnesslab.com</div><div class="pt-sub">MMA Gym</div></div><span class="pt-badge">WP</span></div><div class="proj-body"><div class="proj-name">MMA Fitness Lab</div><div class="proj-desc">MMA gym — class schedule, membership plans, trainer profiles & online booking.</div><a href="https://mmafitnesslab.com" target="_blank" class="proj-link">Visit Site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div></div>
+
+    <div class="proj-card" data-c="wp"><div class="proj-thumb t-wp"><div class="pt-inner"><div class="pt-domain">elegantdha.com</div><div class="pt-sub">Real Estate</div></div><span class="pt-badge">WP</span></div><div class="proj-body"><div class="proj-name">Elegant DHA</div><div class="proj-desc">Real estate portal with property listings, advanced filters & lead capture forms.</div><a href="http://elegantdha.com" target="_blank" class="proj-link">Visit Site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div></div>
+
+    <div class="proj-card" data-c="wp"><div class="proj-thumb t-wp"><div class="pt-inner"><div class="pt-domain">mileflying.com</div><div class="pt-sub">Travel & Aviation</div></div><span class="pt-badge">WP</span></div><div class="proj-body"><div class="proj-name">Mile Flying</div><div class="proj-desc">Travel & aviation site with custom design, content-rich structure & full SEO optimization.</div><a href="https://mileflying.com" target="_blank" class="proj-link">Visit Site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div></div>
+
+    <div class="proj-card" data-c="wp"><div class="proj-thumb t-wp"><div class="pt-inner"><div class="pt-domain">larrymah.sg</div><div class="pt-sub">Singapore</div></div><span class="pt-badge">WP</span></div><div class="proj-body"><div class="proj-name">Larry Mah</div><div class="proj-desc">Singapore personal brand — blog, services, testimonials & contact integration.</div><a href="https://larrymah.sg" target="_blank" class="proj-link">Visit Site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div></div>
+
+    <div class="proj-card" data-c="wp"><div class="proj-thumb t-wp"><div class="pt-inner"><div class="pt-domain">flowers.ae</div><div class="pt-sub">UAE eCommerce</div></div><span class="pt-badge">WooCommerce</span></div><div class="proj-body"><div class="proj-name">Flowers.ae</div><div class="proj-desc">Premium flower delivery eCommerce — product catalog, gift options & UAE delivery system.</div><a href="http://www.flowers.ae" target="_blank" class="proj-link">Visit Site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div></div>
+
+    <!-- SHOPIFY -->
+    <div class="proj-card" data-c="sh"><div class="proj-thumb t-sh"><div class="pt-inner"><div class="pt-domain">k2sportswear.com</div><div class="pt-sub">Activewear</div></div><span class="pt-badge">Shopify</span></div><div class="proj-body"><div class="proj-name">K2 Sportswear</div><div class="proj-desc">Sports & activewear store — custom theme, product variants, size guides & high-performance checkout.</div><a href="https://k2sportswear.com" target="_blank" class="proj-link">Visit Site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div></div>
+
+    <div class="proj-card" data-c="sh"><div class="proj-thumb t-sh"><div class="pt-inner"><div class="pt-domain">evryjewels.com</div><div class="pt-sub">Jewelry</div></div><span class="pt-badge">Shopify</span></div><div class="proj-body"><div class="proj-name">Evry Jewels</div><div class="proj-desc">Jewelry eCommerce — elegant design, product customization options & fast-loading pages.</div><a href="https://evryjewels.com" target="_blank" class="proj-link">Visit Site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div></div>
+
+    <div class="proj-card" data-c="sh"><div class="proj-thumb t-sh"><div class="pt-inner"><div class="pt-domain">shoestationdirect.co.uk</div><div class="pt-sub">UK Footwear</div></div><span class="pt-badge">Shopify</span></div><div class="proj-body"><div class="proj-name">Shoe Station Direct</div><div class="proj-desc">UK footwear DTC store — size filtering, detailed product pages & seamless checkout experience.</div><a href="https://shoestationdirect.co.uk" target="_blank" class="proj-link">Visit Site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div></div>
+
+    <div class="proj-card" data-c="sh"><div class="proj-thumb t-sh"><div class="pt-inner"><div class="pt-domain">tornadomoto.co.uk</div><div class="pt-sub">UK Motorsports</div></div><span class="pt-badge">Shopify</span></div><div class="proj-body"><div class="proj-name">Tornado Moto</div><div class="proj-desc">UK motorsports eCommerce — parts catalog, advanced product filtering & secure checkout.</div><a href="https://tornadomoto.co.uk" target="_blank" class="proj-link">Visit Site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div></div>
+
+    <div class="proj-card" data-c="sh"><div class="proj-thumb t-sh"><div class="pt-inner"><div class="pt-domain">fonedoctors.co.uk</div><div class="pt-sub">UK Store</div></div><span class="pt-badge">Shopify</span></div><div class="proj-body"><div class="proj-name">Fone Doctors</div><div class="proj-desc">UK phone repair & accessories store — product collections & optimized conversion funnel.</div><a href="http://fonedoctors.co.uk" target="_blank" class="proj-link">Visit Site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div></div>
+
+    <div class="proj-card" data-c="sh"><div class="proj-thumb t-sh"><div class="pt-inner"><div class="pt-domain">zahraprayermat.com</div><div class="pt-sub">Premium Store</div></div><span class="pt-badge">Shopify</span></div><div class="proj-body"><div class="proj-name">Zahra Prayer Mat</div><div class="proj-desc">Premium prayer mat store — product variations, gift packaging & international shipping.</div><a href="https://zahraprayermat.com" target="_blank" class="proj-link">Visit Site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div></div>
+
+    <!-- GHL -->
+    <div class="proj-card" data-c="ghl"><div class="proj-thumb t-ghl"><div class="pt-inner"><div class="pt-domain">bravebpo.com</div><div class="pt-sub">BPO Agency</div></div><span class="pt-badge">GHL + WP</span></div><div class="proj-body"><div class="proj-name">Brave BPO</div><div class="proj-desc">BPO agency — GoHighLevel funnels, CRM setup, lead gen automation & WordPress site.</div><a href="http://bravebpo.com" target="_blank" class="proj-link">Visit Site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div></div>
+
+    <div class="proj-card" data-c="ghl"><div class="proj-thumb t-ghl"><div class="pt-inner"><div class="pt-domain">roaradventuretourism.com</div><div class="pt-sub">Tourism</div></div><span class="pt-badge">GHL</span></div><div class="proj-body"><div class="proj-name">Roar Adventure Tourism</div><div class="proj-desc">Adventure tourism landing pages, booking funnels & lead capture built on GoHighLevel.</div><a href="http://roaradventuretourism.com" target="_blank" class="proj-link">Visit Site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div></div>
+
+    <div class="proj-card" data-c="ghl"><div class="proj-thumb t-ghl"><div class="pt-inner"><div class="pt-domain">classicdesertsafari.com</div><div class="pt-sub">Tourism</div></div><span class="pt-badge">GHL</span></div><div class="proj-body"><div class="proj-name">Classic Desert Safari</div><div class="proj-desc">Desert safari booking funnel, inquiry forms & CRM automation for lead management.</div><a href="http://classicdesertsafari.com" target="_blank" class="proj-link">Visit Site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div></div>
+
+    <!-- SQUARESPACE -->
+    <div class="proj-card" data-c="sq"><div class="proj-thumb t-sq"><div class="pt-inner"><div class="pt-domain">blakebailor.com</div><div class="pt-sub">Personal Brand</div></div><span class="pt-badge">Squarespace</span></div><div class="proj-body"><div class="proj-name">Blake Bailor</div><div class="proj-desc">Elegant, minimal Squarespace personal brand — clean layout, simple navigation & refined visual presentation.</div><a href="https://blakebailor.com" target="_blank" class="proj-link">Visit Site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div></div>
+
+    <!-- WIX -->
+    <div class="proj-card" data-c="wix"><div class="proj-thumb t-wix"><div class="pt-inner"><div class="pt-domain">gloweva.com</div><div class="pt-sub">Beauty & Skincare</div></div><span class="pt-badge">Wix</span></div><div class="proj-body"><div class="proj-name">Glow Eva</div><div class="proj-desc">Beauty & skincare eCommerce store — product catalog, custom design & seamless shopping experience.</div><a href="https://gloweva.com" target="_blank" class="proj-link">Visit Site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div></div>
+
+    <div class="proj-card" data-c="wix"><div class="proj-thumb t-wix"><div class="pt-inner"><div class="pt-domain">pin92.com</div><div class="pt-sub">eCommerce</div></div><span class="pt-badge">Wix</span></div><div class="proj-body"><div class="proj-name">Pin92</div><div class="proj-desc">Wix eCommerce store with custom UI, product collections & integrated payment gateway.</div><a href="http://www.pin92.com" target="_blank" class="proj-link">Visit Site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div></div>
+
+  </div>
+</section>
+
+<!-- ════════════════ CONTACT ════════════════ -->
+<section class="sec alt" id="contact">
+  <div class="contact-wrap" data-r>
+    <div>
+      <div class="sec-label">Get In Touch</div>
+      <h2 class="contact-heading">Let's Build Something Great Together</h2>
+      <p class="contact-sub">Available for digital marketing projects, paid media management, web development & agency collaborations worldwide. Quick turnaround, reliable communication.</p>
+      <div class="contact-items">
+        <a href="tel:+966579048408" class="ci"><div class="ci-icon">📞</div><div><div class="ci-lbl">Phone / WhatsApp</div><div class="ci-val">+966 579 048 408</div></div></a>
+        <a href="mailto:taimorosman.webup@gmail.com" class="ci"><div class="ci-icon">✉</div><div><div class="ci-lbl">Email</div><div class="ci-val">taimorosman.webup@gmail.com</div></div></a>
+        <div class="ci"><div class="ci-icon">📍</div><div><div class="ci-lbl">Location</div><div class="ci-val">Riyadh, Saudi Arabia</div></div></div>
+      </div>
+      <div class="avail">
+        <div><span class="avail-dot"></span><span class="avail-text">Available for New Projects</span></div>
+        <div class="avail-sub">12–24 hour response time guaranteed</div>
+      </div>
+    </div>
+    <div>
+      <div class="sec-label" style="margin-bottom:24px">What I Deliver</div>
+      <div class="deliver-list">
+        <div class="di"><div class="di-ico">🎯</div>High-ROI paid media campaigns across Google, Meta, TikTok, LinkedIn & YouTube</div>
+        <div class="di"><div class="di-ico">⚡</div>Lightning-fast websites — 90+ PageSpeed scores guaranteed</div>
+        <div class="di"><div class="di-ico">📱</div>Mobile-first, responsive design for all devices & platforms</div>
+        <div class="di"><div class="di-ico">🔍</div>SEO-ready foundations with clean code, Core Web Vitals & on-page strategy</div>
+        <div class="di"><div class="di-ico">🔧</div>Custom WordPress code, meta fields & WooCommerce advanced builds</div>
+        <div class="di"><div class="di-ico">🚀</div>Full deployment on Hostinger, Cloudflare, Vercel & AWS</div>
+        <div class="di"><div class="di-ico">🔒</div>Security hardening, hacked site recovery & zero-downtime migrations</div>
+        <div class="di"><div class="di-ico">📊</div>Full analytics setup — GA4, GTM, Meta Pixel, Looker Studio dashboards</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">T<span>.</span>Osman</div>
+  <div class="footer-copy">© 2026 Taimor Osman · Digital Marketing & Web Development Expert · Riyadh, KSA</div>
+</footer>
+
+<script>
+/* ── Cursor ── */
+const cur=document.getElementById('cur'),curR=document.getElementById('curR');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
+(function tick(){rx+=(mx-rx)*.14;ry+=(my-ry)*.14;
+  cur.style.cssText=`left:${mx}px;top:${my}px`;
+  curR.style.cssText=`left:${rx}px;top:${ry}px`;
+  requestAnimationFrame(tick)})();
+document.querySelectorAll('a,button,.paid-card,.about-card,.stat-box').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.width='18px';cur.style.height='18px';curR.style.width='52px';curR.style.height='52px'});
+  el.addEventListener('mouseleave',()=>{cur.style.width='9px';cur.style.height='9px';curR.style.width='38px';curR.style.height='38px'});
+});
+
+/* ── Progress & topbar ── */
+window.addEventListener('scroll',()=>{
+  const s=document.documentElement;
+  document.getElementById('pbar').style.width=(s.scrollTop/(s.scrollHeight-s.clientHeight)*100)+'%';
+  document.getElementById('topbar').classList.toggle('scrolled',window.scrollY>20);
+});
+
+/* ── Scroll reveal ── */
+const io=new IntersectionObserver(entries=>entries.forEach((e,i)=>{
+  if(e.isIntersecting){setTimeout(()=>e.target.classList.add('vis'),(e.target.dataset.i||0)*70);}}),{threshold:.1});
+document.querySelectorAll('[data-r],.exp-item,.proj-card,.skill-card,.paid-card,.edu-card').forEach((el,i)=>{el.dataset.i=i%8;io.observe(el)});
+
+/* ── Filter ── */
+document.querySelectorAll('.f-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.f-btn').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+    const f=btn.dataset.f;
+    document.querySelectorAll('.proj-card').forEach(c=>{
+      c.classList.toggle('gone',f!=='all'&&c.dataset.c!==f);
+    });
+  });
+});
+
+/* ── Nav dots ── */
+const secs=['hero','about','skills','paid','exp','port','contact'];
+const dots=document.querySelectorAll('.snd');
+window.addEventListener('scroll',()=>{
+  let cur2=0;
+  secs.forEach((id,i)=>{const el=document.getElementById(id);if(el&&window.scrollY>=el.offsetTop-220)cur2=i});
+  dots.forEach((d,i)=>d.classList.toggle('on',i===cur2));
+},{ passive:true });
+dots.forEach((d,i)=>d.addEventListener('click',()=>document.getElementById(secs[i])?.scrollIntoView({behavior:'smooth'})));
+
+/* ── Counter animation ── */
+const countObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){
+    document.querySelectorAll('.stat-num[data-count]').forEach(el=>{
+      const target=+el.dataset.count,suf=el.dataset.suf||'';
+      let v=0;const step=target/60;
+      const t=setInterval(()=>{v=Math.min(v+step,target);el.textContent=Math.floor(v)+suf;if(v>=target)clearInterval(t)},18);
+    });
+    countObs.disconnect();
+  }});
+},{threshold:.5});
+const hs=document.querySelector('.hero-stats');if(hs)countObs.observe(hs);
+</script>
+</body>
+</html>
